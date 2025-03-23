@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="80" y="250" width="96" height="96" rx="20" fill="#2563eb"/>
+  <text x="128" y="313" text-anchor="middle" dominant-baseline="central"
+        font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="700" fill="#ffffff">DSP</text>
+  <text x="210" y="300" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Digital Software Planet</text>
+  <text x="212" y="360" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="400" fill="#93c5fd">Insights and innovations from the digital software world</text>
+</svg>
