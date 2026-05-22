@@ -1,5 +1,8 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+/* Body: Inter — highly legible for long-form reading.
+   Display: Fraunces — an optical, characterful serif that gives the blog an
+   editorial-magazine signature instead of generic-sans sameness. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,65 +10,74 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
+    /* Warm-paper light theme — subtle warmth keeps long reads comfortable */
+    --background: 40 30% 98%;
+    --foreground: 224 30% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 224 30% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 224 30% 12%;
 
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 224 76% 52%;
+    --primary-foreground: 40 30% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 40 24% 94%;
+    --secondary-foreground: 224 40% 16%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 40 22% 94.5%;
+    --muted-foreground: 224 12% 42%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 40 26% 93%;
+    --accent-foreground: 224 40% 16%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Editorial pop for eyebrows, tags, links-on-hover */
+    --brand: 18 88% 55%;
+    --brand-foreground: 40 30% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 30% 98%;
 
-    --radius: 0.75rem;
+    --border: 38 18% 87%;
+    --input: 38 18% 87%;
+    --ring: 224 76% 52%;
+
+    --radius: 0.85rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Deep-ink theme with faintly blue surfaces */
+    --background: 224 42% 5%;
+    --foreground: 40 30% 96%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 224 34% 8%;
+    --card-foreground: 40 30% 96%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 224 36% 7%;
+    --popover-foreground: 40 30% 96%;
 
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 218 92% 66%;
+    --primary-foreground: 224 42% 6%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 224 28% 14%;
+    --secondary-foreground: 40 30% 96%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 224 26% 13%;
+    --muted-foreground: 220 14% 62%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 224 28% 15%;
+    --accent-foreground: 40 30% 96%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --brand: 20 90% 60%;
+    --brand-foreground: 224 42% 6%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 30% 96%;
+
+    --border: 224 24% 17%;
+    --input: 224 24% 17%;
+    --ring: 218 92% 66%;
   }
 }
 
@@ -74,86 +86,270 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    /* Never let a stray wide element push the whole page sideways on mobile. */
+    overflow-x: hidden;
+  }
+
+  /* Media should always stay within its container on small screens. */
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv01", "cv11";
+    text-rendering: optimizeLegibility;
   }
 
-  .prose {
-    @apply max-w-none;
+  /* Fraunces headings read best a touch tighter */
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.018em;
   }
 
-  .prose p {
-    @apply my-6 leading-7 text-base text-foreground/90;
+  ::selection {
+    background: hsl(var(--brand) / 0.22);
+    color: hsl(var(--foreground));
   }
 
-  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-    @apply font-display text-foreground font-medium;
+  /* Refined thin scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
   }
-
-  .prose h1 {
-    @apply text-4xl md:text-5xl mb-8 mt-12;
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.35);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
   }
-
-  .prose h2 {
-    @apply text-3xl md:text-4xl mb-6 mt-12;
-  }
-
-  .prose h3 {
-    @apply text-2xl md:text-3xl mb-4 mt-8;
-  }
-
-  .prose a {
-    @apply text-primary underline-offset-4 transition-colors hover:text-primary/80;
-  }
-
-  .prose ul, .prose ol {
-    @apply my-6 ml-6;
-  }
-
-  .prose li {
-    @apply my-2;
-  }
-
-  .prose blockquote {
-    @apply border-l-4 border-primary/20 pl-6 italic text-foreground/80;
-  }
-
-  .prose img {
-    @apply rounded-md shadow-sm my-8 mx-auto;
-  }
-
-  .prose code {
-    @apply rounded bg-muted px-1.5 py-0.5 text-foreground/80 font-mono text-sm;
-  }
-
-  .prose pre {
-    @apply bg-muted p-4 rounded-md overflow-x-auto my-6;
-  }
-
-  .prose pre code {
-    @apply bg-transparent p-0 text-sm text-foreground/80;
-  }
-
-  .prose hr {
-    @apply border-border my-8;
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.55);
+    background-clip: content-box;
   }
 }
 
-/* Animation utility classes */
+@layer base {
+  .prose {
+    @apply max-w-none;
+    /* Long unbroken tokens (URLs, hashes) must wrap instead of overflowing. */
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .prose a {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .prose img {
+    height: auto;
+  }
+
+  /* Wide tables scroll inside their own wrapper rather than the whole page. */
+  .prose .table-scroll {
+    @apply w-full overflow-x-auto my-6;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose .table-scroll table {
+    @apply my-0;
+  }
+
+  .prose p {
+    @apply my-6 leading-8 text-[1.05rem] text-foreground/85;
+  }
+
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+    @apply font-display text-foreground font-semibold;
+    letter-spacing: -0.02em;
+  }
+
+  .prose h1 { @apply text-4xl md:text-5xl mb-8 mt-12; }
+  .prose h2 {
+    @apply text-3xl md:text-4xl mb-6 mt-14 pt-2;
+    scroll-margin-top: 6rem;
+  }
+  .prose h3 { @apply text-2xl md:text-3xl mb-4 mt-9; scroll-margin-top: 6rem; }
+
+  .prose a {
+    @apply text-primary font-medium underline decoration-primary/25 underline-offset-[3px] transition-colors;
+  }
+  .prose a:hover {
+    @apply text-brand decoration-brand/60;
+  }
+
+  .prose ul, .prose ol { @apply my-6 ml-6; }
+  .prose ul { @apply list-disc marker:text-brand/70; }
+  .prose ol { @apply list-decimal marker:text-muted-foreground; }
+  .prose li { @apply my-2 pl-1 leading-8 text-foreground/85; }
+
+  .prose blockquote {
+    @apply relative my-8 border-l-[3px] border-brand/50 pl-6 pr-2 py-1 italic text-foreground/80;
+  }
+
+  .prose strong { @apply text-foreground font-semibold; }
+
+  .prose img {
+    @apply rounded-xl shadow-elevated my-10 mx-auto;
+  }
+
+  .prose code {
+    @apply rounded-md bg-secondary px-1.5 py-0.5 text-brand font-mono text-[0.85em] font-medium;
+  }
+
+  .prose pre {
+    @apply bg-[hsl(224_40%_9%)] text-[hsl(40_30%_92%)] p-5 rounded-xl overflow-x-auto my-8 shadow-elevated ring-1 ring-white/5;
+  }
+  .prose pre code {
+    @apply bg-transparent p-0 text-sm text-inherit font-normal;
+  }
+
+  .prose hr {
+    @apply my-12 border-0 h-px;
+    background: linear-gradient(to right, transparent, hsl(var(--border)), transparent);
+  }
+}
+
 @layer utilities {
-  .animate-delay-100 {
-    animation-delay: 100ms;
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Fill-mode so staggered reveals don't flash before their delay */
+  .will-reveal { opacity: 0; animation-fill-mode: both; }
+
+  /* Aurora glow used behind the hero */
+  .bg-aurora {
+    background:
+      radial-gradient(42rem 26rem at 18% -10%, hsl(var(--primary) / 0.16), transparent 60%),
+      radial-gradient(34rem 22rem at 88% 0%, hsl(var(--brand) / 0.14), transparent 60%),
+      radial-gradient(50rem 30rem at 50% 120%, hsl(var(--primary) / 0.10), transparent 55%);
   }
-  .animate-delay-200 {
-    animation-delay: 200ms;
+
+  /* Fine film grain for depth over flat surfaces */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .animate-delay-300 {
-    animation-delay: 300ms;
+
+  /* Subtle dotted grid texture */
+  .bg-dotgrid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
-  .animate-delay-400 {
-    animation-delay: 400ms;
+
+  /* Shimmer sweep for premium loading skeletons */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted));
   }
-  .animate-delay-500 {
-    animation-delay: 500ms;
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.06), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, hsl(var(--foreground)) 30%, hsl(var(--primary)) 70%, hsl(var(--brand)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Respect users who ask for reduced motion: neutralize entrance animations
+   and long transitions so content is shown immediately and comfortably. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility: honour the user's "reduce motion" OS setting.
+   Neutralises entrance animations, hover scale/translate transforms and
+   smooth-scroll so motion-sensitive readers get a static, comfortable page. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Cancel decorative hover/entrance transforms so nothing lurches into place. */
+  .hover\:scale-105:hover,
+  .hover\:scale-110:hover,
+  .group:hover .group-hover\:translate-x-1,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-down,
+  .animate-scale-in,
+  .animate-blur-in {
+    transform: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* Accessibility: a clear, consistent keyboard-focus ring for interactive
+   elements. Only shows for keyboard/AT navigation (:focus-visible), so mouse
+   users are unaffected while keyboard users always see where they are. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: var(--radius);
   }
 }

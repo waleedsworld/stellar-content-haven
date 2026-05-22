@@ -33,7 +33,7 @@ const ReadingProgress = () => {
       aria-valuemax={100}
     >
       <div
-        className="h-full bg-primary transition-[width] duration-150 ease-out"
+        className="h-full bg-gradient-to-r from-primary to-brand shadow-[0_0_12px_hsl(var(--primary)/0.6)] transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

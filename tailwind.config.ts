@@ -20,10 +20,21 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Inter', 'sans-serif'],
-				display: ['SF Pro Display', 'Inter', 'sans-serif'],
+				sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				display: ['Fraunces', 'Georgia', 'serif'],
+				mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+			},
+			boxShadow: {
+				subtle: '0 1px 2px -1px hsl(224 40% 12% / 0.08), 0 1px 3px 0 hsl(224 40% 12% / 0.05)',
+				elevated: '0 10px 30px -12px hsl(224 45% 14% / 0.22), 0 4px 10px -6px hsl(224 45% 14% / 0.12)',
+				float: '0 24px 60px -18px hsl(224 50% 12% / 0.32), 0 8px 20px -10px hsl(224 50% 12% / 0.18)',
+				glow: '0 0 0 1px hsl(var(--primary) / 0.25), 0 12px 40px -12px hsl(var(--primary) / 0.35)',
 			},
 			colors: {
+				brand: {
+					DEFAULT: 'hsl(var(--brand))',
+					foreground: 'hsl(var(--brand-foreground))'
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -105,9 +116,24 @@ export default {
 				'blur-in': {
 					from: { filter: 'blur(4px)', opacity: '0' },
 					to: { filter: 'blur(0)', opacity: '1' }
+				},
+				'reveal-up': {
+					from: { transform: 'translateY(24px)', opacity: '0', filter: 'blur(6px)' },
+					to: { transform: 'translateY(0)', opacity: '1', filter: 'blur(0)' }
+				},
+				'float-slow': {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-8px)' }
+				},
+				'aurora-drift': {
+					'0%, 100%': { transform: 'translate3d(0,0,0) scale(1)' },
+					'50%': { transform: 'translate3d(2%, -2%, 0) scale(1.06)' }
 				}
 			},
 			animation: {
+				'reveal-up': 'reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
+				'float-slow': 'float-slow 6s ease-in-out infinite',
+				'aurora-drift': 'aurora-drift 18s ease-in-out infinite',
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.4s ease-out',
