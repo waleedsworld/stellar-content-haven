@@ -5,11 +5,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { lazy, Suspense } from "react";
+import { BookmarksProvider } from "@/hooks/use-bookmarks";
 
 // Pages
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Bookmarks = lazy(() => import("./pages/Bookmarks"));
 
 // Create a query client
 const queryClient = new QueryClient({
@@ -32,20 +34,23 @@ const PageLoader = () => (
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/:slug" element={<BlogPost />} />
-              <Route path="/blog" element={<Navigate to="/" replace />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-      </TooltipProvider>
+      <BookmarksProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/bookmarks" element={<Bookmarks />} />
+                <Route path="/:slug" element={<BlogPost />} />
+                <Route path="/blog" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </TooltipProvider>
+      </BookmarksProvider>
     </QueryClientProvider>
   </ThemeProvider>
 );
