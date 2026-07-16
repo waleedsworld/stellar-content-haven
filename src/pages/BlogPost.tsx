@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchBlogPost } from '@/services/blogService';
 import Layout from '@/components/layout/Layout';
 import MarkdownRenderer from '@/components/blog/MarkdownRenderer';
+import ReadingProgress from '@/components/blog/ReadingProgress';
 import { formatDate } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
@@ -78,10 +79,10 @@ const BlogPost = () => {
       if (ogTitle) {
         ogTitle.setAttribute('content', 'Digital Software Planet');
       }
-      
+
       const ogDescription = document.querySelector('meta[property="og:description"]');
       if (ogDescription) {
-        ogDescription.setAttribute('content', 'Digital Software Planet');
+        ogDescription.setAttribute('content', 'Insights and innovations from the digital software world.');
       }
       
       // We don't reset og:image as we want to keep the new image
@@ -138,6 +139,7 @@ const BlogPost = () => {
 
   return (
     <Layout>
+      <ReadingProgress />
       <article className="container mx-auto px-4 py-8 md:py-12 animate-fade-in">
         <div className="max-w-3xl mx-auto">
           <Button 
